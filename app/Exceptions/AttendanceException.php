@@ -26,4 +26,19 @@ class AttendanceException extends Exception
     {
         return new self("Anda tidak dapat check-out karena hari ini tercatat {$status->label()}.");
     }
+
+    public static function leaveDayCheckIn(AttendanceStatus $status): self
+    {
+        return new self("Anda tidak dapat check-in karena hari ini tercatat {$status->label()}.");
+    }
+
+    public static function noWorkingDaysInRange(): self
+    {
+        return new self('Rentang tanggal tidak memiliki hari kerja Senin-Jumat.');
+    }
+
+    public static function checkoutBeforeCheckIn(): self
+    {
+        return new self('Jam keluar tidak boleh lebih awal dari jam masuk.');
+    }
 }

@@ -100,7 +100,7 @@ class AttendanceTest extends TestCase
 
         $this->actingAs($employee)
             ->post(route('employee.attendance.checkin'))
-            ->assertSessionHas('error', 'Anda sudah memiliki catatan absensi hari ini.');
+            ->assertSessionHas('error', 'Anda tidak dapat check-in karena hari ini tercatat Izin.');
 
         $this->assertDatabaseCount('attendances', 1);
     }

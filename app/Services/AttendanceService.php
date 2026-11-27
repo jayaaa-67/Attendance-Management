@@ -23,14 +23,17 @@ class AttendanceService
         $now = now();
         $today = $now->toDateString();
 
-        if ($user->attendances()->whereDate('tanggal', $today)->exists()) {
+        $existing = $user->attendances()->whereDate('tanggal', $today)->first();
+
+        if ($existing) {
+            if ($existing->status->isLeave()) {
+                throw AttendanceException::leaveDayCheckIn($existing->status);
+            }
+
             throw AttendanceException::alreadyHasAttendance();
         }
 
-        $lateThreshold = $now->copy()->setTime(8, 0, 0);
-        $status = $now->greaterThan($lateThreshold)
-            ? AttendanceStatus::Terlambat
-            : AttendanceStatus::Hadir;
+        $status = $this->statusForCheckInTime($now);
 
         try {
             return $user->attendances()->create([
@@ -41,6 +44,15 @@ class AttendanceService
         } catch (UniqueConstraintViolationException) {
             throw AttendanceException::alreadyHasAttendance();
         }
+    }
+
+    public function statusForCheckInTime(Carbon $checkInTime): AttendanceStatus
+    {
+        $lateThreshold = $checkInTime->copy()->setTime(8, 0, 0);
+
+        return $checkInTime->greaterThan($lateThreshold)
+            ? AttendanceStatus::Terlambat
+            : AttendanceStatus::Hadir;
     }
 
     public function checkOut(User $user): Attendance
