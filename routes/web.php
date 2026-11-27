@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Employee\DashboardController as EmployeeDashboardController;
 use App\Http\Controllers\ProfileController;
@@ -22,6 +23,11 @@ Route::middleware(['auth', 'role:admin'])
     ->name('admin.')
     ->group(function () {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+        Route::patch('employees/{employee}/reset-password', [EmployeeController::class, 'resetPassword'])
+            ->name('employees.reset-password');
+
+        Route::resource('employees', EmployeeController::class)->except('show');
     });
 
 Route::middleware(['auth', 'role:karyawan'])
