@@ -1,0 +1,1 @@
+<span {{ $attributes->merge(['class' => 'd-inline-flex align-items-center justify-content-center bg-primary text-white rounded-2 fw-bold', 'style' => 'width: 2rem; height: 2rem; font-size: .8rem; letter-spacing: .03em;']) }}>AM</span>
