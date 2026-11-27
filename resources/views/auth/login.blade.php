@@ -36,11 +36,8 @@
             Masuk
         </x-primary-button>
 
-        @if (Route::has('register'))
-            <p class="text-center text-muted small mt-4 mb-0">
-                Belum punya akun?
-                <a class="text-decoration-none" href="{{ route('register') }}">Daftar</a>
-            </p>
-        @endif
+        <p class="text-center text-muted small mt-4 mb-0">
+            Akun karyawan dibuat oleh admin.
+        </p>
     </form>
 </x-guest-layout>
