@@ -93,6 +93,11 @@ class AttendanceService
             return '-';
         }
 
+        return $this->formatMinutes($minutes);
+    }
+
+    public function formatMinutes(int $minutes): string
+    {
         $hours = intdiv($minutes, 60);
         $remainingMinutes = $minutes % 60;
 

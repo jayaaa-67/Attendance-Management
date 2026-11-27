@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Employee\AttendanceController as EmployeeAttendanceController;
+use App\Http\Controllers\Employee\AttendanceHistoryController as EmployeeAttendanceHistoryController;
 use App\Http\Controllers\Employee\DashboardController as EmployeeDashboardController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Auth;
@@ -36,6 +37,9 @@ Route::middleware(['auth', 'role:karyawan'])
     ->name('employee.')
     ->group(function () {
         Route::get('/dashboard', [EmployeeDashboardController::class, 'index'])->name('dashboard');
+
+        Route::get('/attendance/history', [EmployeeAttendanceHistoryController::class, 'index'])
+            ->name('attendance.history');
 
         Route::post('/attendance/check-in', [EmployeeAttendanceController::class, 'checkIn'])
             ->name('attendance.checkin');

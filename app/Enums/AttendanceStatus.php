@@ -30,4 +30,15 @@ enum AttendanceStatus: string
     {
         return in_array($this, [self::Izin, self::Sakit, self::Cuti], true);
     }
+
+    public function badgeClass(): string
+    {
+        return match ($this) {
+            self::Hadir => 'text-bg-success',
+            self::Terlambat => 'text-bg-warning',
+            self::Izin => 'text-bg-info',
+            self::Sakit => 'text-bg-danger',
+            self::Cuti => 'text-bg-secondary',
+        };
+    }
 }

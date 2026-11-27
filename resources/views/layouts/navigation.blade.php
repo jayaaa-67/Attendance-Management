@@ -24,6 +24,9 @@
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('employee.dashboard') ? 'active' : '' }}" href="{{ route('employee.dashboard') }}">Dashboard</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('employee.attendance.history') ? 'active' : '' }}" href="{{ route('employee.attendance.history') }}">Riwayat Absensi</a>
+                    </li>
                 @endif
             </ul>
 

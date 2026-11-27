@@ -10,14 +10,7 @@
             && $attendance->jam_masuk !== null
             && $attendance->jam_keluar === null;
 
-        $statusClass = match ($attendance?->status?->value) {
-            'hadir' => 'text-bg-success',
-            'terlambat' => 'text-bg-warning',
-            'izin' => 'text-bg-info',
-            'sakit' => 'text-bg-danger',
-            'cuti' => 'text-bg-secondary',
-            default => 'text-bg-light border text-dark',
-        };
+        $statusClass = $attendance?->status?->badgeClass() ?? 'text-bg-light border text-dark';
 
         $todayState = match (true) {
             $attendance === null => 'Belum check-in',
