@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AttendanceController as AdminAttendanceController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\EmployeeController;
+use App\Http\Controllers\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Employee\AttendanceController as EmployeeAttendanceController;
 use App\Http\Controllers\Employee\AttendanceHistoryController as EmployeeAttendanceHistoryController;
@@ -26,6 +27,9 @@ Route::middleware(['auth', 'role:admin'])
     ->name('admin.')
     ->group(function () {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+        Route::get('reports/monthly', [AdminReportController::class, 'monthly'])->name('reports.monthly');
+        Route::get('reports/monthly/export', [AdminReportController::class, 'export'])->name('reports.monthly.export');
 
         Route::resource('attendances', AdminAttendanceController::class)->except('show');
 
