@@ -1,1 +1,5 @@
-<span {{ $attributes->merge(['class' => 'd-inline-flex align-items-center justify-content-center bg-primary text-white rounded-2 fw-bold', 'style' => 'width: 2rem; height: 2rem; font-size: .8rem; letter-spacing: .03em;']) }}>AM</span>
+<img
+    src="{{ asset('images/logo.png') }}"
+    alt="{{ config('app.name', 'Attendance Management') }}"
+    {{ $attributes->merge(['class' => 'app-logo']) }}
+>

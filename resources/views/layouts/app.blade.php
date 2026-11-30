@@ -9,15 +9,33 @@
 
         <title>{{ filled($title) ? $title.' | ' : '' }}{{ config('app.name', 'Attendance Management') }}</title>
 
+        <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
+        <link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
         <style>
             body {
                 background-color: #f4f6f9;
             }
 
-            .navbar-brand-mark {
-                width: 2rem;
+            .app-logo {
+                display: inline-block;
+                width: auto;
                 height: 2rem;
+                max-width: 100%;
+                object-fit: contain;
+            }
+
+            .navbar-brand-text {
+                max-width: 12rem;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            @media (max-width: 575.98px) {
+                .navbar-brand-text {
+                    max-width: 9rem;
+                }
             }
 
             .card {

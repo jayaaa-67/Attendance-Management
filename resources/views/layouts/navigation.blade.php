@@ -3,8 +3,8 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom" aria-label="Navigasi utama">
     <div class="container">
         <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold" href="{{ route($user->dashboardRouteName()) }}">
-            <x-application-logo class="navbar-brand-mark" />
-            <span>{{ config('app.name', 'Attendance Management') }}</span>
+            <x-application-logo class="app-logo flex-shrink-0" />
+            <span class="navbar-brand-text">{{ config('app.name', 'Attendance Management') }}</span>
         </a>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Buka navigasi">
