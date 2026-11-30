@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout title="Dashboard Karyawan">
     <x-slot name="header">
         <h1 class="h4 mb-0">Dashboard Karyawan</h1>
     </x-slot>
@@ -41,7 +41,7 @@
                         </div>
                         <div class="col-sm-4">
                             <div class="text-muted small">Jam sekarang</div>
-                            <div class="fw-semibold" id="live-clock">{{ now()->format('H:i:s') }}</div>
+                            <div class="fw-semibold" id="live-clock" aria-live="polite">{{ now()->format('H:i:s') }}</div>
                         </div>
                         <div class="col-sm-4">
                             <div class="text-muted small">Zona waktu</div>
@@ -76,7 +76,7 @@
                         </div>
 
                         @if ($attendance->keterangan)
-                            <div class="alert alert-light border mt-4 mb-0">
+                            <div class="alert alert-light border mt-4 mb-0 text-break">
                                 <span class="fw-semibold">Keterangan:</span> {{ $attendance->keterangan }}
                             </div>
                         @endif
@@ -91,14 +91,14 @@
                     <h2 class="h5 mb-3">Aksi Absensi</h2>
 
                     <div class="d-grid gap-3">
-                        <form method="POST" action="{{ route('employee.attendance.checkin') }}" class="js-attendance-form">
+                        <form method="POST" action="{{ route('employee.attendance.checkin') }}">
                             @csrf
                             <button type="submit" class="btn btn-primary btn-lg w-100" id="check-in-button" @disabled(! $canCheckIn)>
                                 Check-in Sekarang
                             </button>
                         </form>
 
-                        <form method="POST" action="{{ route('employee.attendance.checkout') }}" class="js-attendance-form">
+                        <form method="POST" action="{{ route('employee.attendance.checkout') }}">
                             @csrf
                             <button type="submit" class="btn btn-success btn-lg w-100" id="check-out-button" @disabled(! $canCheckOut)>
                                 Check-out Sekarang
@@ -136,17 +136,6 @@
 
                 updateClock();
                 setInterval(updateClock, 1000);
-
-                document.querySelectorAll('.js-attendance-form').forEach(function (form) {
-                    form.addEventListener('submit', function () {
-                        const button = form.querySelector('button[type="submit"]');
-
-                        if (button) {
-                            button.disabled = true;
-                            button.textContent = 'Memproses...';
-                        }
-                    });
-                });
             });
         </script>
     @endpush

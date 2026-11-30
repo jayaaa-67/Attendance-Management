@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout title="Karyawan">
     <x-slot name="header">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div>
@@ -10,17 +10,6 @@
             </a>
         </div>
     </x-slot>
-
-    @if ($errors->any())
-        <div class="alert alert-danger">
-            <p class="fw-semibold mb-1">Terjadi kesalahan:</p>
-            <ul class="mb-0 ps-3">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
 
     <div class="card">
         <div class="card-body p-4">
@@ -61,8 +50,8 @@
                     <tbody>
                         @forelse ($employees as $employee)
                             <tr>
-                                <td class="fw-semibold">{{ $employee->name }}</td>
-                                <td>{{ $employee->email }}</td>
+                                <td class="fw-semibold text-break">{{ $employee->name }}</td>
+                                <td class="text-break">{{ $employee->email }}</td>
                                 <td>{{ $employee->nip ?: '-' }}</td>
                                 <td>{{ $employee->jabatan ?: '-' }}</td>
                                 <td>{{ $employee->no_hp ?: '-' }}</td>
@@ -77,7 +66,7 @@
                                             data-bs-toggle="modal"
                                             data-bs-target="#resetPasswordModal{{ $employee->id }}"
                                         >
-                                            Reset Password
+                                            Reset Kata Sandi
                                         </button>
                                         <button
                                             type="button"
@@ -92,8 +81,21 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="text-center text-muted py-4">
-                                    {{ $search !== '' ? 'Karyawan tidak ditemukan.' : 'Belum ada data karyawan.' }}
+                                <td colspan="6">
+                                    <x-empty-state
+                                        :title="$search !== '' ? 'Karyawan tidak ditemukan' : 'Belum ada data karyawan'"
+                                        :description="$search !== '' ? 'Coba kata kunci lain atau reset pencarian.' : 'Tambahkan karyawan pertama untuk mulai mengelola absensi.'"
+                                    >
+                                        @if ($search !== '')
+                                            <a href="{{ route('admin.employees.index') }}" class="btn btn-sm btn-outline-secondary">
+                                                Reset Pencarian
+                                            </a>
+                                        @else
+                                            <a href="{{ route('admin.employees.create') }}" class="btn btn-sm btn-primary">
+                                                Tambah Karyawan
+                                            </a>
+                                        @endif
+                                    </x-empty-state>
                                 </td>
                             </tr>
                         @endforelse
@@ -102,7 +104,7 @@
             </div>
 
             @if ($employees->hasPages())
-                <div class="mt-4">
+                <div class="mt-4 overflow-auto">
                     {{ $employees->links() }}
                 </div>
             @endif
@@ -118,7 +120,7 @@
                         @method('patch')
 
                         <div class="modal-header">
-                            <h2 class="modal-title h5" id="resetPasswordModalLabel{{ $employee->id }}">Reset Password</h2>
+                            <h2 class="modal-title h5" id="resetPasswordModalLabel{{ $employee->id }}">Reset Kata Sandi</h2>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                         </div>
 
@@ -128,17 +130,17 @@
                             </p>
 
                             @if (session('reset_password_employee_id') == $employee->id && $errors->any())
-                                <div class="alert alert-danger py-2 px-3 small">
+                                <x-alert type="danger" :dismissible="false" class="py-2 px-3 small">
                                     <ul class="mb-0 ps-3">
                                         @foreach ($errors->all() as $error)
                                             <li>{{ $error }}</li>
                                         @endforeach
                                     </ul>
-                                </div>
+                                </x-alert>
                             @endif
 
                             <div class="mb-3">
-                                <label for="reset_password_{{ $employee->id }}" class="form-label fw-semibold">Password Baru</label>
+                                <label for="reset_password_{{ $employee->id }}" class="form-label fw-semibold">Kata Sandi Baru</label>
                                 <input
                                     id="reset_password_{{ $employee->id }}"
                                     type="password"
@@ -151,7 +153,7 @@
                             </div>
 
                             <div>
-                                <label for="reset_password_confirmation_{{ $employee->id }}" class="form-label fw-semibold">Konfirmasi Password Baru</label>
+                                <label for="reset_password_confirmation_{{ $employee->id }}" class="form-label fw-semibold">Konfirmasi Kata Sandi Baru</label>
                                 <input
                                     id="reset_password_confirmation_{{ $employee->id }}"
                                     type="password"
@@ -166,7 +168,7 @@
 
                         <div class="modal-footer">
                             <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
-                            <button type="submit" class="btn btn-warning">Reset Password</button>
+                            <button type="submit" class="btn btn-warning">Reset Kata Sandi</button>
                         </div>
                     </form>
                 </div>

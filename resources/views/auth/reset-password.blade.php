@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-guest-layout title="Reset Kata Sandi">
     <h1 class="h4 mb-1">Reset Kata Sandi</h1>
     <p class="text-muted small mb-4">Buat kata sandi baru untuk akun Anda.</p>
 

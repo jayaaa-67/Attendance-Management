@@ -48,6 +48,13 @@ class UserFactory extends Factory
         ]);
     }
 
+    public function karyawan(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => Role::Karyawan,
+        ]);
+    }
+
     /**
      * Indicate that the model's email address should be unverified.
      */

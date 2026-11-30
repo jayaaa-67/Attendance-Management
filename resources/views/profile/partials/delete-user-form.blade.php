@@ -1,7 +1,7 @@
 <section>
     <h2 class="h5 text-danger">Hapus Akun</h2>
     <p class="text-muted small mb-3">
-        Setelah akun dihapus, seluruh data terkait akan hilang permanen. Pastikan Anda sudah menyimpan data yang diperlukan.
+        Akun akan dinonaktifkan dan tidak dapat digunakan lagi. Riwayat absensi tetap tersimpan.
     </p>
 
     <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">
@@ -22,11 +22,19 @@
 
                     <div class="modal-body">
                         <p class="small text-muted">
-                            Tindakan ini permanen. Masukkan kata sandi Anda untuk mengonfirmasi.
+                            Masukkan kata sandi Anda untuk mengonfirmasi penonaktifan akun.
                         </p>
 
                         <x-input-label for="delete_password" value="Kata Sandi" />
-                        <x-text-input id="delete_password" name="password" type="password" placeholder="Kata Sandi" />
+                        <x-text-input
+                            id="delete_password"
+                            name="password"
+                            type="password"
+                            placeholder="Kata Sandi"
+                            :class="$errors->userDeletion->has('password') ? 'is-invalid' : ''"
+                            required
+                            autocomplete="current-password"
+                        />
                         <x-input-error :messages="$errors->userDeletion->get('password')" />
                     </div>
 

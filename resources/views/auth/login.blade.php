@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-guest-layout title="Masuk">
     <h1 class="h4 mb-1">Masuk</h1>
     <p class="text-muted small mb-4">Gunakan email dan kata sandi akun Anda.</p>
 

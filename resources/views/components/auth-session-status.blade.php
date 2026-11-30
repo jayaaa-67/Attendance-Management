@@ -1,7 +1,5 @@
 @props(['status'])
 
 @if ($status)
-    <div {{ $attributes->merge(['class' => 'alert alert-success py-2 px-3 small']) }}>
-        {{ $status }}
-    </div>
+    <x-alert type="success" :message="$status" :dismissible="false" {{ $attributes->merge(['class' => 'py-2 px-3 small']) }} />
 @endif

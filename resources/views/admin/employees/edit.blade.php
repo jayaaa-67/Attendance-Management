@@ -1,8 +1,8 @@
-<x-app-layout>
+<x-app-layout title="Edit Karyawan">
     <x-slot name="header">
         <div>
             <h1 class="h4 mb-0">Edit Karyawan</h1>
-            <p class="text-muted small mb-0">Perbarui data karyawan. Password diubah melalui fitur Reset Password.</p>
+            <p class="text-muted small mb-0">Perbarui data karyawan. Kata sandi diubah melalui fitur Reset Kata Sandi.</p>
         </div>
     </x-slot>
 

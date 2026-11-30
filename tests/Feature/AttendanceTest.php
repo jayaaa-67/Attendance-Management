@@ -59,6 +59,19 @@ class AttendanceTest extends TestCase
         $this->assertDatabaseCount('attendances', 1);
     }
 
+    public function test_check_in_just_before_eight_is_present(): void
+    {
+        $this->at('2026-11-27 07:59:59');
+        $employee = $this->employee();
+
+        $this->actingAs($employee)->post(route('employee.attendance.checkin'));
+
+        $attendance = Attendance::where('user_id', $employee->id)->firstOrFail();
+
+        $this->assertSame(AttendanceStatus::Hadir, $attendance->status);
+        $this->assertSame('07:59:59', $attendance->jam_masuk);
+    }
+
     public function test_check_in_at_exactly_eight_is_present(): void
     {
         $this->at('2026-11-27 08:00:00');
@@ -103,6 +116,50 @@ class AttendanceTest extends TestCase
             ->assertSessionHas('error', 'Anda tidak dapat check-in karena hari ini tercatat Izin.');
 
         $this->assertDatabaseCount('attendances', 1);
+    }
+
+    public function test_check_in_is_rejected_for_each_leave_status(): void
+    {
+        $dates = [
+            AttendanceStatus::Izin->value => '2026-11-24',
+            AttendanceStatus::Sakit->value => '2026-11-25',
+            AttendanceStatus::Cuti->value => '2026-11-26',
+        ];
+
+        foreach ($dates as $status => $date) {
+            $this->at("{$date} 07:30:00");
+            $employee = $this->employee();
+            $status = AttendanceStatus::from($status);
+
+            Attendance::factory()->create([
+                'user_id' => $employee->id,
+                'tanggal' => $date,
+                'jam_masuk' => null,
+                'status' => $status,
+                'keterangan' => "Catatan {$status->label()}",
+            ]);
+
+            $this->actingAs($employee)
+                ->post(route('employee.attendance.checkin'))
+                ->assertSessionHas('error', "Anda tidak dapat check-in karena hari ini tercatat {$status->label()}.");
+        }
+
+        $this->assertDatabaseCount('attendances', 3);
+    }
+
+    public function test_check_in_ignores_user_id_from_request(): void
+    {
+        $this->at('2026-11-27 07:30:00');
+        $employee = $this->employee();
+        $otherEmployee = $this->employee();
+
+        $this->actingAs($employee)
+            ->post(route('employee.attendance.checkin'), ['user_id' => $otherEmployee->id])
+            ->assertRedirect()
+            ->assertSessionHas('success');
+
+        $this->assertDatabaseHas('attendances', ['user_id' => $employee->id]);
+        $this->assertDatabaseMissing('attendances', ['user_id' => $otherEmployee->id]);
     }
 
     public function test_check_out_without_check_in_is_rejected(): void

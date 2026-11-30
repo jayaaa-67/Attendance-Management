@@ -83,6 +83,29 @@ class AttendanceHistoryTest extends TestCase
         $this->assertFalse(Gate::forUser($budi)->allows('view', $sitiAttendance));
     }
 
+    public function test_history_ignores_user_id_query_parameter(): void
+    {
+        $this->at('2026-11-27 10:00:00');
+
+        $budi = $this->employee('2026-01-01 00:00:00');
+        $siti = $this->employee('2026-01-01 00:00:00');
+
+        $this->attendance($budi, '2026-11-02', note: 'Catatan milik Budi');
+        $this->attendance($siti, '2026-11-03', note: 'Catatan milik Siti');
+
+        $this->actingAs($budi)
+            ->get(route('employee.attendance.history', [
+                'month' => 11,
+                'year' => 2026,
+                'user_id' => $siti->id,
+            ]))
+            ->assertOk()
+            ->assertSee('Catatan milik Budi')
+            ->assertDontSee('Catatan milik Siti')
+            ->assertViewHas('attendances', fn ($attendances) => $attendances->total() === 1
+                && $attendances->first()->user_id === $budi->id);
+    }
+
     public function test_history_filter_uses_selected_month_and_year(): void
     {
         $this->at('2026-11-27 10:00:00');

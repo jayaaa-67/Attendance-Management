@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout title="Dashboard Admin">
     <x-slot name="header">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div>
@@ -22,7 +22,7 @@
                 'label' => 'Total Karyawan Aktif',
                 'value' => $summary['total'],
                 'text' => 'text-primary',
-                'hint' => 'Role karyawan, belum dihapus',
+                'hint' => 'Peran karyawan, belum dihapus',
             ],
             [
                 'label' => 'Hadir',
@@ -40,7 +40,7 @@
                 'label' => 'Belum Check-in',
                 'value' => $summary['belum_check_in'],
                 'text' => 'text-secondary',
-                'hint' => 'Belum ada record hari ini',
+                'hint' => 'Belum ada catatan hari ini',
             ],
             [
                 'label' => 'Izin',
@@ -80,7 +80,7 @@
     </div>
 
     <p class="text-muted small mt-3 mb-4">
-        {{ $summary['tercatat'] }} karyawan sudah memiliki record hari ini +
+        {{ $summary['tercatat'] }} karyawan sudah memiliki catatan hari ini +
         {{ $summary['belum_check_in'] }} belum check-in =
         {{ $summary['total'] }} karyawan aktif.
     </p>
@@ -123,7 +123,7 @@
                             @endphp
 
                             <tr>
-                                <td class="fw-semibold">{{ $row->name }}</td>
+                                <td class="fw-semibold text-break">{{ $row->name }}</td>
                                 <td>{{ $row->nip ?: '-' }}</td>
                                 <td>{{ $row->jam_masuk ? substr($row->jam_masuk, 0, 5) : '-' }}</td>
                                 <td>{{ $row->jam_keluar ? substr($row->jam_keluar, 0, 5) : '-' }}</td>
@@ -132,13 +132,19 @@
                                         {{ $status?->label() ?? 'Belum check-in' }}
                                     </span>
                                 </td>
-                                <td>{{ $row->keterangan ?: '-' }}</td>
+                                <td class="text-break">{{ $row->keterangan ?: '-' }}</td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="text-center text-muted py-5">
-                                    <div class="fw-semibold">Belum ada karyawan aktif</div>
-                                    <div class="small">Tambahkan karyawan terlebih dahulu untuk melihat kehadiran.</div>
+                                <td colspan="6">
+                                    <x-empty-state
+                                        title="Belum ada karyawan aktif"
+                                        description="Tambahkan karyawan terlebih dahulu untuk melihat kehadiran."
+                                    >
+                                        <a href="{{ route('admin.employees.create') }}" class="btn btn-sm btn-primary">
+                                            Tambah Karyawan
+                                        </a>
+                                    </x-empty-state>
                                 </td>
                             </tr>
                         @endforelse

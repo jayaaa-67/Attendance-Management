@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout title="Profil">
     <x-slot name="header">
         <h1 class="h4 mb-0">Profil</h1>
     </x-slot>

@@ -1,8 +1,8 @@
-<x-app-layout>
+<x-app-layout title="Tambah Karyawan">
     <x-slot name="header">
         <div>
             <h1 class="h4 mb-0">Tambah Karyawan</h1>
-            <p class="text-muted small mb-0">Buat akun karyawan baru. Role otomatis Karyawan.</p>
+            <p class="text-muted small mb-0">Buat akun karyawan baru. Peran otomatis Karyawan.</p>
         </div>
     </x-slot>
 

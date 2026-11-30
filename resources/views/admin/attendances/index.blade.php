@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout title="Kehadiran">
     <x-slot name="header">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div>
@@ -88,7 +88,7 @@
         <div class="card-body p-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <h2 class="h5 mb-0">Daftar Kehadiran</h2>
-                <span class="text-muted small">{{ $attendances->total() }} record</span>
+                <span class="text-muted small">{{ $attendances->total() }} catatan</span>
             </div>
 
             <div class="table-responsive">
@@ -110,7 +110,7 @@
                         @forelse ($attendances as $attendance)
                             <tr>
                                 <td class="fw-semibold">{{ $attendance->tanggal->translatedFormat('d M Y') }}</td>
-                                <td>
+                                <td class="text-break">
                                     {{ $attendance->user?->name ?? '-' }}
                                     @if ($attendance->user?->trashed())
                                         <span class="badge text-bg-secondary ms-1">(dihapus)</span>
@@ -125,7 +125,7 @@
                                         {{ $attendance->status->label() }}
                                     </span>
                                 </td>
-                                <td>{{ $attendance->keterangan ?: '-' }}</td>
+                                <td class="text-break">{{ $attendance->keterangan ?: '-' }}</td>
                                 <td>
                                     <div class="d-flex flex-wrap justify-content-end gap-1">
                                         <a href="{{ route('admin.attendances.edit', $attendance) }}" class="btn btn-sm btn-outline-primary">
@@ -144,9 +144,18 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="9" class="text-center text-muted py-5">
-                                    <div class="fw-semibold">Tidak ada data kehadiran</div>
-                                    <div class="small">Tidak ada absensi yang sesuai dengan filter yang dipilih.</div>
+                                <td colspan="9">
+                                    <x-empty-state
+                                        title="Tidak ada data kehadiran"
+                                        description="Tidak ada absensi yang sesuai dengan filter yang dipilih."
+                                    >
+                                        <a href="{{ route('admin.attendances.create') }}" class="btn btn-sm btn-primary">
+                                            Tambah Izin/Sakit/Cuti
+                                        </a>
+                                        <a href="{{ route('admin.attendances.index') }}" class="btn btn-sm btn-outline-secondary">
+                                            Reset Filter
+                                        </a>
+                                    </x-empty-state>
                                 </td>
                             </tr>
                         @endforelse
@@ -155,7 +164,7 @@
             </div>
 
             @if ($attendances->hasPages())
-                <div class="mt-4">
+                <div class="mt-4 overflow-auto">
                     {{ $attendances->links() }}
                 </div>
             @endif

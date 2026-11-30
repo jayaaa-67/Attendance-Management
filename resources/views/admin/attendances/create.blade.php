@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout title="Tambah Izin/Sakit/Cuti">
     <x-slot name="header">
         <div>
             <h1 class="h4 mb-0">Tambah Izin/Sakit/Cuti</h1>
@@ -7,14 +7,14 @@
     </x-slot>
 
     @if ($errors->any())
-        <div class="alert alert-danger">
+        <x-alert type="danger" class="mb-4">
             <p class="fw-semibold mb-1">Terjadi kesalahan:</p>
             <ul class="mb-0 ps-3">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
             </ul>
-        </div>
+        </x-alert>
     @endif
 
     <div class="card">
@@ -87,6 +87,7 @@
                             name="keterangan"
                             id="keterangan"
                             rows="3"
+                            maxlength="1000"
                             class="form-control @error('keterangan') is-invalid @enderror"
                             required
                         >{{ old('keterangan') }}</textarea>
@@ -98,7 +99,7 @@
 
                 <div class="alert alert-light border mt-4 mb-0 small text-muted">
                     <div>Kosongkan <strong>Tanggal Selesai</strong> untuk input satu hari.</div>
-                    <div class="mt-1">Jika rentang diisi, sistem membuat satu record per hari kerja Senin-Jumat.</div>
+                    <div class="mt-1">Jika rentang diisi, sistem membuat satu catatan per hari kerja Senin-Jumat.</div>
                     <div class="mt-1">Jika salah satu tanggal sudah memiliki absensi, seluruh input dibatalkan.</div>
                 </div>
 

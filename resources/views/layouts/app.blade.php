@@ -1,3 +1,5 @@
+@props(['title' => null])
+
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
@@ -5,7 +7,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Attendance Management') }}</title>
+        <title>{{ filled($title) ? $title.' | ' : '' }}{{ config('app.name', 'Attendance Management') }}</title>
 
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
         <style>
@@ -41,19 +43,9 @@
         @endisset
 
         <main class="container pb-5">
-            @if (session('success'))
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    {{ session('success') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
-                </div>
-            @endif
-
-            @if (session('error'))
-                <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                    {{ session('error') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
-                </div>
-            @endif
+            <x-alert type="success" :message="session('success')" class="mb-3" />
+            <x-alert type="danger" :message="session('error')" class="mb-3" />
+            <x-alert type="warning" :message="session('warning')" class="mb-3" />
 
             {{ $slot }}
         </main>
@@ -65,6 +57,7 @@
         </footer>
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        @include('layouts.partials.form-scripts')
         @stack('scripts')
     </body>
 </html>

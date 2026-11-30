@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout title="Koreksi Absensi">
     <x-slot name="header">
         <div>
             <h1 class="h4 mb-0">Koreksi Absensi</h1>
@@ -7,14 +7,14 @@
     </x-slot>
 
     @if ($errors->any())
-        <div class="alert alert-danger">
+        <x-alert type="danger" class="mb-4">
             <p class="fw-semibold mb-1">Terjadi kesalahan:</p>
             <ul class="mb-0 ps-3">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
             </ul>
-        </div>
+        </x-alert>
     @endif
 
     <div class="card">
@@ -92,6 +92,7 @@
                             name="keterangan"
                             id="keterangan"
                             rows="3"
+                            maxlength="1000"
                             class="form-control @error('keterangan') is-invalid @enderror"
                         >{{ old('keterangan', $attendance->keterangan) }}</textarea>
                         @error('keterangan')

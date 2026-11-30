@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-guest-layout title="Lupa Kata Sandi">
     <h1 class="h4 mb-1">Lupa Kata Sandi</h1>
     <p class="text-muted small mb-4">
         Masukkan email Anda. Kami akan mengirimkan tautan untuk membuat kata sandi baru.

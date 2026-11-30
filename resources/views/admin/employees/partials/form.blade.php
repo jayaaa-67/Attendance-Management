@@ -63,6 +63,7 @@
                 name="jabatan"
                 value="{{ old('jabatan', $employee->jabatan ?? '') }}"
                 class="form-control @error('jabatan') is-invalid @enderror"
+                autocomplete="organization-title"
             >
             @error('jabatan')
                 <div class="invalid-feedback">{{ $message }}</div>
@@ -77,6 +78,8 @@
                 name="no_hp"
                 value="{{ old('no_hp', $employee->no_hp ?? '') }}"
                 class="form-control @error('no_hp') is-invalid @enderror"
+                inputmode="tel"
+                autocomplete="tel"
             >
             @error('no_hp')
                 <div class="invalid-feedback">{{ $message }}</div>
@@ -84,19 +87,19 @@
         </div>
 
         <div class="col-md-6">
-            <label class="form-label fw-semibold">Role</label>
+            <label class="form-label fw-semibold">Peran</label>
             <input type="text" class="form-control" value="Karyawan" disabled>
-            <div class="form-text">Role karyawan otomatis dan tidak dapat diubah dari form.</div>
+            <div class="form-text">Peran karyawan otomatis dan tidak dapat diubah dari form.</div>
         </div>
 
         @unless ($isEdit)
             <div class="col-12">
                 <hr class="my-2">
-                <h2 class="h6 mt-2">Password Awal</h2>
+                <h2 class="h6 mt-2">Kata Sandi Awal</h2>
             </div>
 
             <div class="col-md-6">
-                <label for="password" class="form-label fw-semibold">Password</label>
+                <label for="password" class="form-label fw-semibold">Kata Sandi</label>
                 <input
                     id="password"
                     type="password"
@@ -112,7 +115,7 @@
             </div>
 
             <div class="col-md-6">
-                <label for="password_confirmation" class="form-label fw-semibold">Konfirmasi Password</label>
+                <label for="password_confirmation" class="form-label fw-semibold">Konfirmasi Kata Sandi</label>
                 <input
                     id="password_confirmation"
                     type="password"

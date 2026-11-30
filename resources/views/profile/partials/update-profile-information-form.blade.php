@@ -12,13 +12,30 @@
 
         <div class="mb-3">
             <x-input-label for="name" value="Nama" />
-            <x-text-input id="name" name="name" type="text" :value="old('name', $user->name)" required autofocus autocomplete="name" />
+            <x-text-input
+                id="name"
+                name="name"
+                type="text"
+                :value="old('name', $user->name)"
+                :class="$errors->has('name') ? 'is-invalid' : ''"
+                required
+                autofocus
+                autocomplete="name"
+            />
             <x-input-error :messages="$errors->get('name')" />
         </div>
 
         <div class="mb-3">
             <x-input-label for="email" value="Email" />
-            <x-text-input id="email" name="email" type="email" :value="old('email', $user->email)" required autocomplete="username" />
+            <x-text-input
+                id="email"
+                name="email"
+                type="email"
+                :value="old('email', $user->email)"
+                :class="$errors->has('email') ? 'is-invalid' : ''"
+                required
+                autocomplete="username"
+            />
             <x-input-error :messages="$errors->get('email')" />
 
             @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
@@ -31,19 +48,21 @@
                     </p>
 
                     @if (session('status') === 'verification-link-sent')
-                        <p class="small text-success mb-0">
+                        <x-alert type="success" :dismissible="false" class="py-2 px-3 small mb-0">
                             Tautan verifikasi baru telah dikirim ke alamat email Anda.
-                        </p>
+                        </x-alert>
                     @endif
                 </div>
             @endif
         </div>
 
-        <div class="d-flex align-items-center gap-3">
+        <div class="d-flex flex-wrap align-items-center gap-3">
             <x-primary-button>Simpan</x-primary-button>
 
             @if (session('status') === 'profile-updated')
-                <span class="small text-success">Tersimpan.</span>
+                <x-alert type="success" :dismissible="false" class="py-2 px-3 small mb-0">
+                    Profil berhasil diperbarui.
+                </x-alert>
             @endif
         </div>
     </form>

@@ -1,13 +1,13 @@
-<x-guest-layout>
+<x-guest-layout title="Verifikasi Email">
     <h1 class="h4 mb-1">Verifikasi Email</h1>
     <p class="text-muted small mb-4">
         Terima kasih sudah mendaftar. Verifikasi alamat email Anda melalui tautan yang kami kirimkan.
     </p>
 
     @if (session('status') == 'verification-link-sent')
-        <div class="alert alert-success py-2 px-3 small">
+        <x-alert type="success" class="py-2 px-3 small">
             Tautan verifikasi baru telah dikirim ke alamat email Anda.
-        </div>
+        </x-alert>
     @endif
 
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">

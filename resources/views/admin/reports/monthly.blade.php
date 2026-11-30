@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout title="Rekap Bulanan">
     <x-slot name="header">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div>
@@ -14,6 +14,7 @@
                     'employee_id' => $filters['employee_id'],
                 ], fn ($value) => $value !== null && $value !== '')) }}"
                 class="btn btn-success"
+                title="Ekspor rekap bulanan ke CSV"
             >
                 Export CSV
             </a>
@@ -75,7 +76,7 @@
                 <div>
                     <h2 class="h5 mb-0">Rekap Karyawan</h2>
                     <p class="text-muted small mb-0">
-                        Alfa dihitung dari hari kerja Senin-Jumat yang sudah lewat tanpa record, sejak tanggal karyawan terdaftar.
+                        Alfa dihitung dari hari kerja Senin-Jumat yang sudah lewat tanpa catatan, sejak tanggal karyawan terdaftar.
                     </p>
                 </div>
                 <span class="text-muted small">
@@ -103,7 +104,7 @@
                     <tbody>
                         @forelse ($rows as $row)
                             <tr>
-                                <td>
+                                <td class="text-break">
                                     <a
                                         href="{{ route('admin.attendances.index', [
                                             'dari' => $periodStart->toDateString(),
@@ -130,9 +131,15 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="10" class="text-center text-muted py-5">
-                                    <div class="fw-semibold">Tidak ada data rekap</div>
-                                    <div class="small">Tidak ada karyawan yang sesuai dengan filter periode ini.</div>
+                                <td colspan="10">
+                                    <x-empty-state
+                                        title="Tidak ada data rekap"
+                                        description="Tidak ada karyawan yang sesuai dengan filter periode ini."
+                                    >
+                                        <a href="{{ route('admin.reports.monthly') }}" class="btn btn-sm btn-outline-secondary">
+                                            Tampilkan Bulan Ini
+                                        </a>
+                                    </x-empty-state>
                                 </td>
                             </tr>
                         @endforelse
@@ -159,7 +166,7 @@
             </p>
 
             @if ($rows->hasPages())
-                <div class="mt-4">
+                <div class="mt-4 overflow-auto">
                     {{ $rows->links() }}
                 </div>
             @endif

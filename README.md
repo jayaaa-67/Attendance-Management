@@ -1,58 +1,223 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Attendance Management
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi absensi karyawan berbasis Laravel untuk mencatat check-in/check-out, mengelola kehadiran, dan membuat rekap bulanan. Aplikasi memiliki dua peran: **Admin** dan **Karyawan**.
 
-## About Laravel
+## Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Admin
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Dashboard ringkasan kehadiran hari ini.
+- CRUD karyawan, reset kata sandi, dan soft delete.
+- Melihat, memfilter, menambah, mengoreksi, dan menghapus kehadiran.
+- Input izin, sakit, atau cuti untuk satu hari maupun rentang hari kerja.
+- Rekap bulanan seluruh karyawan dengan total halaman.
+- Export CSV rekap bulanan.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Karyawan
 
-## Learning Laravel
+- Dashboard check-in dan check-out harian.
+- Deteksi keterlambatan otomatis setelah pukul 08:00.
+- Riwayat absensi bulanan.
+- Rekap hadir, terlambat, izin, sakit, cuti, alfa, dan total jam kerja.
+- Pengelolaan profil dan kata sandi.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Aturan Utama
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Satu karyawan hanya memiliki satu catatan absensi per tanggal.
+- Check-out hanya dapat dilakukan setelah check-in.
+- Check-in pada hari yang sudah berstatus izin, sakit, atau cuti ditolak.
+- Zona waktu aplikasi: `Asia/Jakarta`.
+- Tidak ada registrasi publik; akun karyawan dibuat oleh admin.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Teknologi
 
-## Agentic Development
+- Laravel 13
+- PHP 8.3
+- MySQL 8.4
+- Blade + Bootstrap 5.3.3 (CDN)
+- Laravel Breeze (Blade)
+- PHPUnit 12
+- Laravel Pint
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Aplikasi tidak memakai Vite/npm. Aset tampilan dimuat melalui CDN.
+
+## Instalasi Lokal
+
+Prasyarat: PHP 8.3+, Composer, MySQL 8+, dan Laragon (opsional).
+
+1. Masuk ke folder proyek.
+
+   ```bash
+   cd "D:\Proyek Aplikasi\Attendance Management"
+   ```
+
+2. Pasang dependensi PHP.
+
+   ```bash
+   composer install
+   ```
+
+3. Salin environment.
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+4. Buat application key.
+
+   ```bash
+   php artisan key:generate
+   ```
+
+5. Pastikan MySQL berjalan, lalu buat database bernama `attendance_management`.
+
+   ```sql
+   CREATE DATABASE attendance_management CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
+
+   Jika memakai Laragon, klik **Start All** agar MySQL aktif sebelum menjalankan migrasi.
+
+6. Sesuaikan koneksi database di `.env`.
+
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=attendance_management
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+7. Jalankan migrasi dan seeder.
+
+   ```bash
+   php artisan migrate --seed
+   ```
+
+   Pada lingkungan `local` atau `demo`, seeder membuat admin, 10 karyawan contoh, dan absensi beberapa bulan. Pada lingkungan lain, hanya akun admin yang dibuat.
+
+8. Jalankan aplikasi.
+
+   ```bash
+   php artisan serve
+   ```
+
+   Buka `http://127.0.0.1:8000`.
+
+Jika memakai Laragon, arahkan document root ke folder `public` atau gunakan virtual host Laragon.
+
+## Akun Demo
+
+| Peran | Email | Kata sandi |
+| --- | --- | --- |
+| Admin | `admin@example.com` | `password` |
+| Karyawan | `budi@example.com` | `password` |
+| Karyawan | `siti@example.com` | `password` |
+
+`DemoSeeder` juga membuat delapan karyawan contoh lain dengan domain `@example.com`.
+
+> Ganti kata sandi admin default sebelum aplikasi dipakai di produksi.
+
+## Seeder
 
 ```bash
-composer require laravel/boost --dev
+# Reset database lokal lalu jalankan seeder (jangan di produksi)
+php artisan migrate:fresh --seed
 
-php artisan boost:install
+# Khusus data demo (hanya lokal/demo)
+php artisan db:seed --class=DemoSeeder
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+`DemoSeeder` bersifat idempotent: akun diperbarui, sedangkan absensi pada rentang demo dibuat ulang agar tidak menggandakan data. Seeder ini menolak berjalan di luar lingkungan `local` atau `demo`.
 
-## Contributing
+## Pengujian
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan test
+php artisan test --stop-on-failure
+php vendor/bin/pint --test
+```
 
-## Code of Conduct
+Pengujian memakai **SQLite in-memory** melalui `phpunit.xml` (`DB_CONNECTION=sqlite`, `DB_DATABASE=:memory:`). Pilihan ini dipakai karena seluruh fitur aplikasi kompatibel dengan SQLite dan test tidak menyentuh database MySQL pengembangan. Setiap test memakai `RefreshDatabase`, sehingga data test selalu bersih.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Panduan UAT manual tersedia di [`docs/UAT.md`](docs/UAT.md).
 
-## Security Vulnerabilities
+## Struktur Folder Penting
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```text
+app/
+  Enums/                 Role dan AttendanceStatus
+  Http/Controllers/      Controller admin, karyawan, auth, profil
+  Http/Middleware/       Middleware role
+  Http/Requests/         Form Request validasi
+  Models/                User dan Attendance
+  Policies/              Policy kepemilikan absensi
+  Services/              Logika absensi, rekap, laporan, dan CSV
+database/
+  factories/             Factory User dan Attendance
+  migrations/            Skema database
+  seeders/               AdminSeeder, EmployeeSeeder, DemoSeeder
+docs/
+  PLAN.md                Rencana dan status pengembangan
+  UAT.md                 Checklist pengujian manual
+resources/views/
+  admin/                 Halaman admin
+  employee/              Halaman karyawan
+  auth/                  Halaman autentikasi
+  components/            Komponen Blade
+routes/web.php           Route aplikasi
+tests/Feature/           Test fitur
+```
 
-## License
+## Deployment
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. Set environment produksi di `.env`:
+
+   ```env
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_URL=https://absensi.example.com
+   APP_TIMEZONE=Asia/Jakarta
+   ```
+
+2. Ganti kata sandi admin default sebelum aplikasi dapat diakses publik.
+3. Backup database terlebih dahulu, lalu jalankan migrasi:
+
+   ```bash
+   php artisan migrate --force
+   ```
+
+4. Jangan jalankan `DemoSeeder` atau `php artisan migrate:fresh` di produksi.
+5. Cache konfigurasi, route, dan view:
+
+   ```bash
+   php artisan config:cache
+   php artisan route:cache
+   php artisan view:cache
+   ```
+
+6. Backup database secara berkala. Contoh backup manual:
+
+   ```bash
+   mysqldump -u root -p attendance_management > backup-attendance-YYYYMMDD.sql
+   ```
+
+   Simpan backup di lokasi terpisah dari server aplikasi, lindungi aksesnya, dan uji proses restore secara berkala.
+
+7. Zona waktu aplikasi harus tetap `Asia/Jakarta`. Perubahan zona waktu dapat menggeser tanggal dan jam absensi, sehingga lakukan migrasi data secara hati-hati jika benar-benar diperlukan.
+
+8. Pastikan `.env` tidak masuk repository dan kredensial database produksi tidak memakai akun default pengembangan.
+
+## Keamanan
+
+- Route admin dilindungi `auth` + `role:admin`.
+- Route karyawan dilindungi `auth` + `role:karyawan`.
+- Form POST/PUT/PATCH/DELETE memakai CSRF token.
+- Input divalidasi melalui Form Request.
+- Data karyawan selalu diambil dari user yang sedang login, bukan dari `user_id` request.
+- Export CSV melindungi sel dari formula injection.
+- `.env` diabaikan oleh Git.
+
+## Lisensi
+
+Aplikasi ini menggunakan Laravel yang dirilis dengan lisensi MIT.

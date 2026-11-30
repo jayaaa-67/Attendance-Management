@@ -129,6 +129,38 @@ class MonthlyReportTest extends TestCase
         $this->assertSame('34 jam 20 menit', $totals['total_formatted']);
     }
 
+    public function test_admin_report_and_employee_recap_use_the_same_numbers(): void
+    {
+        $this->at('2026-11-27 10:00:00');
+        $admin = $this->admin();
+        $budi = $this->employee('Budi Santoso', '2026-10-01 00:00:00');
+
+        $this->attendance($budi, '2026-11-02', AttendanceStatus::Hadir, '07:55:00', '17:00:00');
+        $this->attendance($budi, '2026-11-03', AttendanceStatus::Terlambat, '08:15:00', '17:00:00');
+        $this->attendance($budi, '2026-11-04', AttendanceStatus::Izin, null, null, 'Izin keluarga');
+        $this->attendance($budi, '2026-11-05', AttendanceStatus::Sakit, null, null, 'Sakit');
+        $this->attendance($budi, '2026-11-06', AttendanceStatus::Cuti, null, null, 'Cuti');
+
+        $adminRow = $this->actingAs($admin)
+            ->get(route('admin.reports.monthly', [
+                'month' => 11,
+                'year' => 2026,
+                'employee_id' => $budi->id,
+            ]))
+            ->assertOk()
+            ->viewData('rows')
+            ->first();
+
+        $employeeRecap = $this->actingAs($budi)
+            ->get(route('employee.attendance.history', ['month' => 11, 'year' => 2026]))
+            ->assertOk()
+            ->viewData('recap');
+
+        foreach (['hadir', 'terlambat', 'izin', 'sakit', 'cuti', 'alfa', 'total_minutes', 'total_formatted'] as $key) {
+            $this->assertSame($employeeRecap[$key], $adminRow[$key], "Rekap {$key} tidak konsisten.");
+        }
+    }
+
     public function test_monthly_report_includes_soft_deleted_employees_only_with_data_in_period(): void
     {
         $this->at('2026-11-27 10:00:00');
